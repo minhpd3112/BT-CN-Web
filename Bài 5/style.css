@@ -156,18 +156,7 @@ form textarea {
     box-sizing: border-box;
 }
 
-.form-actions {
-    display: flex;
-    gap: 10px;
-    margin-top: 10px;
-}
-
-.form-actions button {
-    flex: 1;
-    width: auto;
-}
-
-form > button {
+form button {
     background-color: #5cb85c;
     color: white;
     padding: 10px 15px;
@@ -178,8 +167,19 @@ form > button {
     width: 100%;
 }
 
-form > button:hover {
+form button:hover {
     background-color: #4cae4c;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.form-actions button {
+    flex: 1;
+    width: auto;
 }
 
 .form-actions button[type="button"] {
