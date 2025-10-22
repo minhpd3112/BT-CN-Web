@@ -1,0 +1,122 @@
+<!--Bổ xung thêm localstorage-->
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đào Tạo Chấm Online</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Đào Tạo Chấm Online</h1>
+        <nav>
+            <div class="nav-content">
+                <ul class="nav-links">
+                    <li><a href="#">Trang chủ</a></li>
+                    <li><a href="#courses-section">Khóa học</a></li>
+                    <li><a href="#contact-section">Hỗ trợ</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <input type="text" id="searchInput" placeholder="Tìm kiếm khóa học...">
+                    <button id="searchBtn" type="button">Tìm</button>
+                    <button id="addProductBtn" type="button">Thêm khóa học</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <section id="courses-section">
+            <h2>Khóa học nổi bật</h2>
+            <div id="course-list">
+                <article class="course-item" data-order="1">
+                    <img src="https://images.pexels.com/photos/1181244/pexels-photo-1181244.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Lập trình web cơ bản">
+                    <h3 class="course-name">Lập trình web cơ bản</h3>
+                    <p>Làm chủ HTML, CSS, JavaScript và xây dựng ba trang web hoàn chỉnh.</p>
+                    <p><strong>Học phí:</strong> 1.200.000₫</p>
+                </article>
+                <article class="course-item" data-order="2">
+                    <img src="https://images.pexels.com/photos/326503/pexels-photo-326503.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Thiết kế giao diện UX/UI">
+                    <h3 class="course-name">Thiết kế giao diện UX/UI</h3>
+                    <p>Học cách nghiên cứu người dùng, phác thảo giao diện và chuyển sang Figma.</p>
+                    <p><strong>Học phí:</strong> 1.500.000₫</p>
+                </article>
+                <article class="course-item" data-order="3">
+                    <img src="https://images.pexels.com/photos/590022/pexels-photo-590022.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Digital marketing nền tảng">
+                    <h3 class="course-name">Digital marketing nền tảng</h3>
+                    <p>Làm quen quảng cáo Facebook, Google và cách đo lường hiệu quả chiến dịch.</p>
+                    <p><strong>Học phí:</strong> 980.000₫</p>
+                </article>
+                <article class="course-item" data-order="4">
+                    <img src="https://images.pexels.com/photos/3184325/pexels-photo-3184325.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Lập trình Python căn bản">
+                    <h3 class="course-name">Lập trình Python căn bản</h3>
+                    <p>Làm quen với cú pháp Python, cấu trúc dữ liệu và bài tập thực hành.</p>
+                    <p><strong>Học phí:</strong> 1.100.000₫</p>
+                </article>
+                <article class="course-item" data-order="5">
+                    <img src="https://images.pexels.com/photos/3862632/pexels-photo-3862632.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="ReactJS từ zero đến deploy">
+                    <h3 class="course-name">ReactJS từ zero đến deploy</h3>
+                    <p>Xây dựng SPA với React, hooks, router và triển khai sản phẩm.</p>
+                    <p><strong>Học phí:</strong> 1.800.000₫</p>
+                </article>
+                <article class="course-item" data-order="6">
+                    <img src="https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="SQL và phân tích dữ liệu">
+                    <h3 class="course-name">SQL và phân tích dữ liệu</h3>
+                    <p>Viết truy vấn SQL, tổng hợp dữ liệu và trực quan hóa báo cáo.</p>
+                    <p><strong>Học phí:</strong> 1.350.000₫</p>
+                </article>
+            </div>
+        </section>
+        <section id="contact-section">
+            <h2>Đăng ký nhận tư vấn</h2>
+            <form>
+                <table>
+                    <tr>
+                        <td><label for="name">Họ và tên</label></td>
+                        <td><input id="name" type="text" name="name" placeholder="Nguyễn Văn A" required></td>
+                    </tr>
+                    <tr>
+                        <td><label for="email">Email</label></td>
+                        <td><input id="email" type="email" name="email" placeholder="ban@example.com" required></td>
+                    </tr>
+                    <tr>
+                        <td><label for="message">Nội dung</label></td>
+                        <td><textarea id="message" name="message" rows="4" placeholder="Nói qua nhu cầu học của bạn" required></textarea></td>
+                    </tr>
+                </table>
+                <button type="submit">Gửi</button>
+            </form>
+        </section>
+        <section id="add-course-section" class="hidden">
+            <h2>Thêm khóa học mới</h2>
+            <form id="addProductForm">
+                <table>
+                    <tr>
+                        <td><label for="newName">Tên khóa học</label></td>
+                        <td><input id="newName" type="text" name="newName" placeholder="Nhập tên khóa học" required></td>
+                    </tr>
+                    <tr>
+                        <td><label for="newPrice">Học phí</label></td>
+                        <td><input id="newPrice" type="number" name="newPrice" min="0" step="1000" placeholder="Ví dụ: 1200000" required></td>
+                    </tr>
+                    <tr>
+                        <td><label for="newDesc">Mô tả</label></td>
+                        <td><textarea id="newDesc" name="newDesc" rows="3" placeholder="Mô tả ngắn (tối thiểu 10 ký tự hoặc để trống)"></textarea></td>
+                    </tr>
+                </table>
+                <div class="form-actions">
+                    <button type="submit">Thêm</button>
+                    <button type="button" id="cancelBtn">Hủy</button>
+                </div>
+                <p id="errorMsg" class="error-message hidden"></p>
+            </form>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2025 Đào Tạo Chấm Online.</p>
+        <address>Email: pdmpdm653@gmail.com | Số 1 Đại Cồ Việt, phường Bạch Mai, Tp. Hà Nội</address>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
